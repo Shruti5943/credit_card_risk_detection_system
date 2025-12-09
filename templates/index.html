@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Card Fraud Prediction</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="bg-dark text-light">
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">💳 Credit Card Fraud Detection & Prediction</h1>
+        <p class="text-center text-muted">Enter Transaction Details (Time and Amount) for a Quick Check.</p>
+        
+        <form action="{{ url_for('predict') }}" method="post" ...>
+            
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label for="Time">Transaction Time (Seconds since first transaction)</label>
+                    <input type="number" step="any" name="Time" required class="form-control" placeholder="e.g., 40120.25">
+                </div>
+                <div class="col-md-6 form-group">
+                    <label for="Amount">Transaction Amount (in local currency)</label>
+                    <input type="number" step="any" name="Amount" required class="form-control" placeholder="e.g., 250.50">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-info btn-block mt-4">Predict Fraud</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="mt-5 p-4 text-center rounded {{ 'bg-danger' if 'FRAUDULENT' in prediction_text else 'bg-success' }}">
+            <h2 class="text-white">Prediction Result:</h2>
+            <h1 class="text-white">{{ prediction_text }}</h1>
+            <p class="text-white small">Note: This simple demo only uses Time and Amount inputs; the model assumes V1-V28 are zero, which impacts accuracy.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
