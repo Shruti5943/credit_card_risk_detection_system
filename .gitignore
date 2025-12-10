@@ -1,3 +1,7 @@
 *.csv
 # Ignore large data files that exceed GitHub's limit
 creditcard.csv
+# Ignore cache files
+__pycache__/
+*.pyc
+venv/
